@@ -1,0 +1,37 @@
+export default function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center justify-center text-white"
+    >
+      {/* Background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: "url('images/bg.jpg')",
+        }}
+      />
+
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/70" />
+
+      {/* Content */}
+      <div className="relative z-10 text-center px-6 max-w-4xl">
+        <h1 className="font-serif text-4xl md:text-6xl leading-tight">
+          To be born again,
+          <br />
+          One must first die.
+        </h1>
+
+        <p className="mt-6 text-white/80">
+          To create an enduring order, one must first go through horrendous
+          chaos.
+        </p>
+
+        <button className="mt-10 rounded-full bg-white px-8 py-3 text-sm font-medium text-black hover:bg-white/90 transition">
+          Talk to Me
+        </button>
+      </div>
+    </section>
+  );
+}
