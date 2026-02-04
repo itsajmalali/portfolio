@@ -1,3 +1,6 @@
+import PageNav from "../components/PageNav";
+import Footer from "../components/Footer";
+
 const projects = [
   {
     title: "Portfolio Website",
@@ -23,6 +26,7 @@ export default function Projects() {
   return (
     <main className="bg-white">
       <section className="mx-auto max-w-7xl px-6 py-24">
+        <PageNav />
         <h1 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
           Projects
         </h1>
@@ -48,6 +52,7 @@ export default function Projects() {
           ))}
         </div>
       </section>
+      <Footer />
     </main>
   );
 }

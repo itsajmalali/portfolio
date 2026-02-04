@@ -170,8 +170,7 @@ export default function MobileActionCluster() {
             open={open}
             index={4}
             icon={<FileText size={18} />}
-            href="/resume.pdf"
-            external
+            href="/resume"
             onSelect={() => setOpen(false)}
           />
 

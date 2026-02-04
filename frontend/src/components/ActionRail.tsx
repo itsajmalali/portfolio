@@ -61,7 +61,6 @@
 //   );
 // }
 
-
 import { User, Folder, Mail, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -71,12 +70,7 @@ export default function ActionRail() {
       <ActionItem icon={<User size={18} />} label="About Me" to="/about" />
       <ActionItem icon={<Folder size={18} />} label="Projects" to="/projects" />
       <ActionItem icon={<Mail size={18} />} label="Connect" to="/contact" />
-      <ActionItem
-        icon={<FileText size={18} />}
-        label="Resume"
-        href="/resume.pdf"
-        external
-      />
+      <ActionItem icon={<FileText size={18} />} label="Resume" to="/resume" />
     </aside>
   );
 }

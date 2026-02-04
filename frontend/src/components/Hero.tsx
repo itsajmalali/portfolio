@@ -1,9 +1,14 @@
+import ActionRail from "./ActionRail";
+import MobileActionRail from "./MobileActionRail";
+
 export default function Hero() {
   return (
     <section
       id="home"
       className="relative min-h-screen flex items-center justify-center text-white"
     >
+      <ActionRail />
+      <MobileActionRail />
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
