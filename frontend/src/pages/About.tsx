@@ -36,9 +36,11 @@
 
 import PageNav from "../components/PageNav";
 import Footer from "../components/Footer";
+import PageTransition from "../components/PageTransition";
 
 export default function About() {
   return (
+    <PageTransition>
     <main className="bg-white">
       {/* Header / Profile section */}
       <section className="relative">
@@ -131,5 +133,6 @@ export default function About() {
 
       <Footer />
     </main>
+    </PageTransition>
   );
 }

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import PageNav from "../components/PageNav";
 import Footer from "../components/Footer";
+import PageTransition from "../components/PageTransition";
 
 const socials = [
   {
@@ -57,6 +58,7 @@ const socials = [
 
 export default function Contact() {
   return (
+    <PageTransition>
     <main className="bg-white">
       <section className="mx-auto max-w-5xl px-6 py-24">
         <PageNav />
@@ -118,5 +120,6 @@ export default function Contact() {
 
       <Footer />
     </main>
+    </PageTransition>
   );
 }
