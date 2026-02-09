@@ -46,7 +46,7 @@ import ActionRail from "../components/ActionRail";
 import MobileActionRail from "../components/MobileActionRail";
 import TalkOverlay from "../components/TalkOverlay";
 
-export default function Hero() {
+export default function Home() {
   const [talkOpen, setTalkOpen] = useState(false);
 
   return (

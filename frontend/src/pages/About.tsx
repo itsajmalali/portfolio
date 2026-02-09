@@ -81,24 +81,17 @@ export default function About() {
         <PageNav />
 
         {/* Description */}
-        <div className="space-y-6 text-gray-600 leading-relaxed">
-          <p>
-            I’m Ajmal, a Computer Science Engineering student with a strong
-            interest in frontend development and thoughtful UI design.
-          </p>
-
-          <p>
-            I enjoy working with React, TypeScript, and Tailwind CSS to
-            build interfaces that feel clean, responsive, and intuitive.
-            I focus on clarity, maintainability, and user experience.
-          </p>
-
-          <p>
-            Outside of coding, I like exploring new technologies,
-            refining my design taste, and learning how well-crafted
-            products are built.
-          </p>
-        </div>
+        <div className="space-y-4 text-gray-700">
+  <p className="text-lg">
+    I care deeply about <span className="text-black">clarity</span>.
+  </p>
+  <p>
+    I enjoy turning complex ideas into interfaces that feel calm and obvious.
+  </p>
+  <p>
+    I believe good design should disappear and let the user focus.
+  </p>
+</div>
 
         {/* Extra idea: Quick facts */}
         <div className="mt-12 grid gap-6 border-t pt-8 sm:grid-cols-3">
