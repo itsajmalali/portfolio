@@ -1,125 +1,61 @@
-import PageNav from "../components/PageNav";
-import Footer from "../components/Footer";
-import PageTransition from "../components/PageTransition";
-import { resumeData } from "../data/resume";
+import { Download } from "lucide-react";
+import { profile } from "../data/profile";
 
 export default function Resume() {
-  const {
-    name,
-    title,
-    summary,
-    skills,
-    education,
-    experience,
-    strengths,
-    availability,
-    pdfLink,
-  } = resumeData;
-
   return (
-    <PageTransition>
-      <main className="bg-white">
-        <section className="mx-auto max-w-5xl px-6 py-24">
-          <PageNav />
+    <section className="mx-auto max-w-4xl px-5 pb-24 pt-32 sm:px-8">
+      <div className="glass-panel rounded-3xl p-8 sm:p-10">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-blue-300">
+          Resume
+        </p>
+        <h1 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
+          {profile.name}
+        </h1>
+        <p className="mt-2 text-base text-blue-200">{profile.title}</p>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">
+          {profile.aboutLead}
+        </p>
 
-          {/* Header */}
-          <div className="mt-8">
-            <h1 className="text-4xl font-semibold tracking-tight text-gray-900">
-              {name}
-            </h1>
-            <p className="mt-2 text-gray-600">{title}</p>
-            <p className="mt-5 max-w-3xl text-gray-600 leading-relaxed">
-              {summary}
-            </p>
-          </div>
+        <div className="mt-8">
+          <a
+            href={profile.resumePath}
+            download="Ajmal-P-Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 text-sm font-medium text-white shadow-glow transition hover:brightness-110"
+          >
+            <Download size={16} aria-hidden="true" />
+            <span>Download PDF Resume</span>
+          </a>
+        </div>
 
-          {/* Skills */}
-          {/* (unchanged – keep your current skills section) */}
-
-          {/* Education */}
-          <section className="mt-20">
-            <h2 className="text-lg font-medium text-gray-900">
-              Education
-            </h2>
-
-            <div className="mt-8 space-y-8 border-l border-gray-200 pl-6">
-              {education.map((edu) => (
-                <div key={edu.degree} className="relative">
-                  <span className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-black" />
-
-                  <h3 className="font-medium text-gray-900">
-                    {edu.degree}
-                  </h3>
-
-                  <p className="text-sm text-gray-600">
-                    {edu.institution} • {edu.period}
-                  </p>
-
-                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-                    {edu.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Experience */}
-          <section className="mt-20">
-            <h2 className="text-lg font-medium text-gray-900">
+        <div className="mt-10 grid gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-2">
+          <div>
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-300">
               Experience
             </h2>
+            {profile.experience.map((exp) => (
+              <div key={exp.id} className="mt-3">
+                <p className="font-medium text-white">{exp.role}</p>
+                <p className="text-sm text-blue-300">{exp.company}</p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                  {exp.summary}
+                </p>
+              </div>
+            ))}
+          </div>
 
-            <div className="mt-8 space-y-8 border-l border-gray-200 pl-6">
-              {experience.map((exp) => (
-                <div key={exp.role} className="relative">
-                  <span className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-gray-300" />
-
-                  <h3 className="font-medium text-gray-900">
-                    {exp.role}
-                  </h3>
-
-                  <p className="text-sm text-gray-600">
-                    {exp.company} • {exp.period}
-                  </p>
-
-                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-                    {exp.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Strengths */}
-          <section className="mt-20">
-            <h2 className="text-lg font-medium text-gray-900">
-              What I bring
+          <div>
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-300">
+              Education
             </h2>
-
-            <ul className="mt-6 space-y-3 text-sm text-gray-600">
-              {strengths.map((point) => (
-                <li key={point}>• {point}</li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Availability */}
-          <section className="mt-20 border-t pt-10">
-            <p className="text-sm text-gray-600">
-              {availability}
-            </p>
-
-            <a
-              href={pdfLink}
-              className="mt-4 inline-block rounded-md border border-gray-300 px-5 py-2 text-sm text-gray-900 hover:border-black transition"
-            >
-              Download PDF Resume
-            </a>
-          </section>
-        </section>
-
-        <Footer />
-      </main>
-    </PageTransition>
+            {profile.education.map((edu) => (
+              <div key={edu.degree} className="mt-3">
+                <p className="font-medium text-white">{edu.degree}</p>
+                <p className="text-sm text-emerald-300">{edu.graduation}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
