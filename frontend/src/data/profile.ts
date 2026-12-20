@@ -42,7 +42,7 @@ export type CourseworkItem = {
 };
 
 export const profile = {
-  name: "Ajmal P.",
+  name: "Ajmal Panthalan",
   shortName: "Ajmal",
   title: "AI/ML Developer & Software Engineer",
   heroSupporting:
@@ -56,8 +56,8 @@ export const profile = {
   // Add your verified LinkedIn profile URL here to display it across the site.
   linkedin: "",
   resumePath: "/resume.pdf",
-  portrait: "/profile.webp",
-  portraitFallback: "/profile.jpg",
+  portrait: "/profile1.jpeg",
+  portraitFallback: "/profile.jpeg",
 
   aboutLead:
     "I am a Computer Science and Engineering undergraduate (graduating in 2027) focused on turning machine learning models into reliable, usable software systems.",

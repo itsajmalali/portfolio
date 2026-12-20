@@ -26,7 +26,7 @@ export default function AboutSection() {
             <div className="glass-panel glass-panel-hover group relative flex h-full flex-col overflow-hidden rounded-2xl p-4">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-slate-900">
                 <picture>
-                  <source srcSet={profile.portrait} type="image/webp" />
+                  <source srcSet={profile.portrait} type="image/jpeg" />
                   <img
                     src={profile.portraitFallback}
                     alt={`${profile.name} portrait`}
@@ -74,7 +74,7 @@ export default function AboutSection() {
                     Internship
                   </p>
                   <p className="mt-0.5 text-xs font-medium text-white">
-                    Aakam360
+                    Cyber Square
                   </p>
                 </div>
               </div>
