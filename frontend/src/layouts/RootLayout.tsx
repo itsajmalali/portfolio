@@ -18,7 +18,7 @@ export default function RootLayout() {
   }, [pathname, hash]);
 
   return (
-    <div className="relative min-h-screen bg-[#05060a] text-slate-100">
+    <div className="relative min-h-screen bg-[#F8F7F3] text-[#202C3B]">
       <Navbar />
       <main id="main-content" className="relative">
         <Outlet />

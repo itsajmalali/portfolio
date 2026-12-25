@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -8,13 +8,24 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Send,
 } from "lucide-react";
-import { profile } from "../data/profile";
+import { usePortfolio } from "../context/PortfolioContext";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 export default function ContactSection() {
+  const { profile } = usePortfolio();
   const [copied, setCopied] = useState(false);
+  const [senderName, setSenderName] = useState("");
+  const [senderEmail, setSenderEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitState, setSubmitState] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -22,211 +33,300 @@ export default function ContactSection() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback for restricted clipboard contexts
       setCopied(false);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setSubmitState(null);
+    try {
+      const res = await fetch("/api/public/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sender_name: senderName.trim(),
+          sender_email: senderEmail.trim(),
+          subject: subject.trim() || "Portfolio Inquiry",
+          message: message.trim(),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        detail?: string;
+        message?: string;
+      };
+      if (!res.ok) {
+        throw new Error(
+          data.detail || "Unable to send message. Please email me directly instead."
+        );
+      }
+      setSenderName("");
+      setSenderEmail("");
+      setSubject("");
+      setMessage("");
+      setSubmitState({
+        type: "success",
+        text: data.message || "Thank you! Your message has been received.",
+      });
+    } catch (err) {
+      setSubmitState({
+        type: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Could not send message right now.",
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <section
       id="contact"
-      aria-labelledby="contact-heading"
-      className="relative py-24 sm:py-28"
+      aria-labelledby="contact-section-heading"
+      className="section-rule relative py-20 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[28rem] w-[52rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.14),rgba(139,92,246,0.08)_50%,transparent_75%)] blur-3xl"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Contact"
-            title="Let’s build something intelligent together"
-            description="Open to AI/ML engineering internships, software development internships, and meaningful technical collaborations."
+            title="Start a conversation"
+            description="Open to international AI/ML engineering internships, software development roles, and thoughtful technical collaborations."
             align="center"
+            headingId="contact-section-heading"
           />
         </Reveal>
 
-        <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-12">
-          {/* Primary availability & CTA panel */}
-          <Reveal delay={0.06} className="md:col-span-7">
-            <div className="glass-panel flex h-full flex-col justify-between rounded-3xl border border-blue-400/20 p-6 sm:p-8">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-3 py-1 font-mono text-[11px] font-medium text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  {profile.availability}
-                </div>
-
-                <h3
-                  id="contact-heading"
-                  className="mt-5 font-display text-2xl font-semibold text-white sm:text-3xl"
-                >
-                  Reach out directly
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-                  Whether you are hiring for an AI/ML or software engineering
-                  internship, reviewing my work on StockSense AI, or want to
-                  collaborate on a project, email or GitHub is the fastest way
-                  to connect.
-                </p>
-
-                <div className="mt-5 flex items-center gap-2 text-xs text-slate-400">
-                  <MapPin size={14} className="text-cyan-400" aria-hidden="true" />
-                  <span>Based in {profile.location} • Open to remote &amp; relocation</span>
-                </div>
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-blue-50 active:scale-[0.98]"
-                >
-                  <Mail size={15} aria-hidden="true" />
-                  <span>Send an Email</span>
-                </a>
-
-                <a
-                  href={profile.resumePath}
-                  download="Ajmal-P-Resume.pdf"
-                  className="inline-flex items-center gap-2 rounded-full border border-blue-400/35 bg-blue-500/15 px-6 py-3 text-sm font-medium text-blue-100 transition hover:border-blue-400/60 hover:bg-blue-500/25 active:scale-[0.98]"
-                >
-                  <Download size={15} aria-hidden="true" />
-                  <span>Download Resume</span>
-                </a>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Direct channels stack */}
-          <Reveal delay={0.12} className="md:col-span-5">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-6 lg:grid-cols-12">
+          {/* Direct Channels */}
+          <Reveal delay={0.05} className="lg:col-span-5">
             <div className="flex h-full flex-col gap-4">
-              {/* Email card with copy */}
-              <div className="glass-panel glass-panel-hover rounded-2xl p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-300">
-                      <Mail size={18} aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400">
-                        Email
-                      </p>
-                      <a
-                        href={`mailto:${profile.email}`}
-                        className="block truncate text-sm font-medium text-white hover:text-cyan-300"
-                      >
-                        {profile.email}
-                      </a>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
-                  >
-                    {copied ? (
-                      <Check size={15} className="text-emerald-400" />
-                    ) : (
-                      <Copy size={15} />
-                    )}
-                  </button>
-                </div>
-                {copied && (
-                  <p className="mt-2 font-mono text-[11px] text-emerald-300">
-                    Copied to clipboard
-                  </p>
+              <div className="editorial-card rounded-2xl p-6">
+                {profile.showAvailability && (
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#CBD8CB] bg-[#E9EFE9] px-3 py-1 font-mono text-[10px] font-medium text-[#2E4D36]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#3E6B48]" />
+                    {profile.availability}
+                  </span>
                 )}
+                <h3 className="mt-4 font-display text-xl font-bold text-[#202C3B]">
+                  Direct channels
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#526071]">
+                  Whether you are hiring for an AI/ML internship or reviewing my
+                  work on StockSense AI, reach out via the form, email, or GitHub.
+                </p>
+                <p className="mt-4 flex items-center gap-2 text-xs text-[#526071]">
+                  <MapPin size={14} className="text-[#294F78]" aria-hidden="true" />
+                  <span>{profile.location} · Open to remote &amp; relocation</span>
+                </p>
               </div>
 
-              {/* GitHub card */}
+              {/* Email + copy */}
+              <div className="editorial-card flex items-center justify-between gap-3 rounded-xl p-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8EEF5] text-[#294F78]">
+                    <Mail size={17} aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#526071]">
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="block truncate text-sm font-medium text-[#202C3B] hover:text-[#294F78]"
+                    >
+                      {profile.email}
+                    </a>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E3E0D7] bg-[#F8F7F3] text-[#526071] transition hover:border-[#294F78]/40 hover:text-[#294F78]"
+                >
+                  {copied ? (
+                    <Check size={15} className="text-[#3E6B48]" />
+                  ) : (
+                    <Copy size={15} />
+                  )}
+                </button>
+              </div>
+
+              {/* GitHub */}
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-panel glass-panel-hover group flex items-center justify-between rounded-2xl p-5"
+                className="editorial-card editorial-card-hover group flex items-center justify-between rounded-xl p-4"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-400/25 bg-blue-500/10 text-blue-300">
-                    <Github size={18} aria-hidden="true" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F2F0EA] text-[#202C3B]">
+                    <Github size={17} aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#526071]">
                       GitHub
                     </p>
-                    <p className="text-sm font-medium text-white group-hover:text-blue-200">
+                    <p className="text-sm font-medium text-[#202C3B] group-hover:text-[#294F78]">
                       github.com/{profile.githubHandle}
                     </p>
                   </div>
                 </div>
                 <ArrowUpRight
-                  size={17}
-                  className="text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-300"
+                  size={16}
+                  className="text-[#6B7785] transition group-hover:text-[#294F78]"
                   aria-hidden="true"
                 />
               </a>
 
-              {/* LinkedIn card only when verified URL is configured */}
               {profile.linkedin && (
                 <a
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-panel glass-panel-hover group flex items-center justify-between rounded-2xl p-5"
+                  className="editorial-card editorial-card-hover group flex items-center justify-between rounded-xl p-4"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/10 text-violet-300">
-                      <Linkedin size={18} aria-hidden="true" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E8EEF5] text-[#294F78]">
+                      <Linkedin size={17} aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#526071]">
                         LinkedIn
                       </p>
-                      <p className="text-sm font-medium text-white group-hover:text-violet-200">
+                      <p className="text-sm font-medium text-[#202C3B] group-hover:text-[#294F78]">
                         Connect on LinkedIn
                       </p>
                     </div>
                   </div>
                   <ArrowUpRight
-                    size={17}
-                    className="text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-300"
+                    size={16}
+                    className="text-[#6B7785] transition group-hover:text-[#294F78]"
                     aria-hidden="true"
                   />
                 </a>
               )}
 
-              {/* Resume download mini card */}
+              {/* Resume Download */}
               <a
                 href={profile.resumePath}
-                download="Ajmal-P-Resume.pdf"
-                className="glass-panel glass-panel-hover group flex items-center justify-between rounded-2xl p-5"
+                download="Ajmal-Panthalan-Resume.pdf"
+                className="editorial-card editorial-card-hover group flex items-center justify-between rounded-xl p-4"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/10 text-violet-300">
-                    <Download size={18} aria-hidden="true" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F2EAF2] text-[#64486A]">
+                    <Download size={17} aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#526071]">
                       Resume
                     </p>
-                    <p className="text-sm font-medium text-white group-hover:text-violet-200">
-                      Ajmal-P-Resume.pdf
+                    <p className="text-sm font-medium text-[#202C3B] group-hover:text-[#294F78]">
+                      Download active PDF resume
                     </p>
                   </div>
                 </div>
                 <ArrowUpRight
-                  size={17}
-                  className="text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-300"
+                  size={16}
+                  className="text-[#6B7785] transition group-hover:text-[#294F78]"
                   aria-hidden="true"
                 />
               </a>
             </div>
+          </Reveal>
+
+          {/* Inquiry Form */}
+          <Reveal delay={0.1} className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="editorial-card flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8"
+            >
+              <div>
+                <h3 className="font-display text-xl font-bold text-[#202C3B]">
+                  Send a message directly
+                </h3>
+                <p className="mt-1.5 text-sm text-[#526071]">
+                  Delivered privately to my inbox. No personal data is shared publicly.
+                </p>
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-medium text-[#202C3B]">Your name</span>
+                    <input
+                      type="text"
+                      required
+                      minLength={2}
+                      placeholder="Alex Rivera"
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      className="w-full rounded-lg border border-[#D4D0C5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#202C3B] placeholder-[#8C99A6] transition focus:border-[#294F78] focus:outline-none focus:ring-2 focus:ring-[#294F78]/15"
+                    />
+                  </label>
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-medium text-[#202C3B]">Email address</span>
+                    <input
+                      type="email"
+                      required
+                      placeholder="alex@company.com"
+                      value={senderEmail}
+                      onChange={(e) => setSenderEmail(e.target.value)}
+                      className="w-full rounded-lg border border-[#D4D0C5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#202C3B] placeholder-[#8C99A6] transition focus:border-[#294F78] focus:outline-none focus:ring-2 focus:ring-[#294F78]/15"
+                    />
+                  </label>
+                </div>
+
+                <label className="mt-4 block space-y-1.5">
+                  <span className="text-xs font-medium text-[#202C3B]">Subject</span>
+                  <input
+                    type="text"
+                    placeholder="AI/ML Internship Opportunity"
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    className="w-full rounded-lg border border-[#D4D0C5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#202C3B] placeholder-[#8C99A6] transition focus:border-[#294F78] focus:outline-none focus:ring-2 focus:ring-[#294F78]/15"
+                  />
+                </label>
+
+                <label className="mt-4 block space-y-1.5">
+                  <span className="text-xs font-medium text-[#202C3B]">Message</span>
+                  <textarea
+                    required
+                    minLength={10}
+                    rows={5}
+                    placeholder="Share a brief note about the role, project, or question..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="w-full rounded-lg border border-[#D4D0C5] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#202C3B] placeholder-[#8C99A6] transition focus:border-[#294F78] focus:outline-none focus:ring-2 focus:ring-[#294F78]/15"
+                  />
+                </label>
+
+                {submitState && (
+                  <div
+                    role="status"
+                    className={`mt-4 rounded-lg border px-4 py-3 text-sm ${
+                      submitState.type === "success"
+                        ? "border-[#BFD2C0] bg-[#E9EFE9] text-[#2B4B32]"
+                        : "border-[#E3C1C1] bg-[#FBF0F0] text-[#7D2B2B]"
+                    }`}
+                  >
+                    {submitState.text}
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-6 flex justify-end">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#294F78] px-6 py-2.5 text-sm font-medium text-white shadow-subtle transition hover:bg-[#1F3E60] active:scale-[0.98] disabled:opacity-60"
+                >
+                  <Send size={14} aria-hidden="true" />
+                  <span>{submitting ? "Sending…" : "Send Message"}</span>
+                </button>
+              </div>
+            </form>
           </Reveal>
         </div>
       </div>

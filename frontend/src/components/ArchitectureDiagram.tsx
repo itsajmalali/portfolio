@@ -1,28 +1,28 @@
 import { useState } from "react";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { ArchitectureNode } from "../data/projects";
 
-const ACCENT_STYLES: Record<
+const ACCENT_MAP: Record<
   ArchitectureNode["accent"],
-  { ring: string; activeBg: string; step: string; bar: string }
+  { activeBorder: string; activeBg: string; step: string; badge: string }
 > = {
   blue: {
-    ring: "border-blue-400/50",
-    activeBg: "bg-blue-500/12",
-    step: "text-blue-300",
-    bar: "from-blue-500 to-blue-400",
+    activeBorder: "border-[#294F78]",
+    activeBg: "bg-[#E8EEF5]",
+    step: "text-[#294F78]",
+    badge: "bg-[#E8EEF5] text-[#294F78]",
   },
   violet: {
-    ring: "border-violet-400/50",
-    activeBg: "bg-violet-500/12",
-    step: "text-violet-300",
-    bar: "from-violet-500 to-violet-400",
+    activeBorder: "border-[#64486A]",
+    activeBg: "bg-[#F2EAF2]",
+    step: "text-[#64486A]",
+    badge: "bg-[#F2EAF2] text-[#64486A]",
   },
   cyan: {
-    ring: "border-cyan-400/50",
-    activeBg: "bg-cyan-500/12",
-    step: "text-cyan-300",
-    bar: "from-cyan-500 to-cyan-400",
+    activeBorder: "border-[#355A3D]",
+    activeBg: "bg-[#E9EFE9]",
+    step: "text-[#355A3D]",
+    badge: "bg-[#E9EFE9] text-[#355A3D]",
   },
 };
 
@@ -39,51 +39,39 @@ export default function ArchitectureDiagram({
   if (!selected) return null;
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#060913]/85 p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">
+    <div className="rounded-xl border border-[#E3E0D7] bg-[#F8F7F3] p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#202C3B]">
           {title}
         </p>
-        <p className="font-mono text-[11px] text-slate-500">
-          Select a stage to inspect
-        </p>
+        <p className="text-[11px] text-[#526071]">Select a stage to inspect</p>
       </div>
 
-      {/* Horizontal pipeline on desktop, stacked on mobile */}
       <div className="grid gap-2.5 md:grid-cols-5 md:gap-2">
         {nodes.map((node, idx) => {
           const active = node.id === selected.id;
-          const style = ACCENT_STYLES[node.accent];
+          const style = ACCENT_MAP[node.accent] ?? ACCENT_MAP.blue;
 
           return (
-            <div key={node.id} className="relative flex min-w-0 items-center gap-2">
+            <div key={node.id} className="flex min-w-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setSelectedId(node.id)}
                 aria-pressed={active}
-                className={`group relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-xl border p-3.5 text-left transition ${
+                className={`flex h-full w-full min-w-0 flex-col justify-between rounded-lg border p-3 text-left transition ${
                   active
-                    ? `${style.ring} ${style.activeBg} shadow-[0_0_24px_-12px_rgba(59,130,246,0.55)]`
-                    : "border-white/[0.07] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]"
+                    ? `${style.activeBorder} ${style.activeBg}`
+                    : "border-[#E3E0D7] bg-white hover:border-[#B9C5D1]"
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`font-mono text-[10px] font-semibold ${style.step}`}
-                  >
-                    {node.step}
-                  </span>
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full bg-gradient-to-r ${style.bar} ${
-                      active ? "opacity-100" : "opacity-40"
-                    }`}
-                  />
-                </div>
-                <div className="mt-3 min-w-0">
-                  <p className="font-display text-[13px] font-semibold leading-snug text-white">
+                <span className={`font-mono text-[10px] font-semibold ${style.step}`}>
+                  {node.step}
+                </span>
+                <div className="mt-2.5 min-w-0">
+                  <p className="font-sans text-[13px] font-semibold leading-snug text-[#202C3B]">
                     {node.title}
                   </p>
-                  <p className="mt-1 break-words font-mono text-[10px] leading-tight text-slate-400">
+                  <p className="mt-1 break-words font-mono text-[10px] leading-tight text-[#526071]">
                     {node.subtitle}
                   </p>
                 </div>
@@ -93,7 +81,7 @@ export default function ArchitectureDiagram({
                 <ChevronRight
                   size={14}
                   aria-hidden="true"
-                  className="hidden shrink-0 text-slate-600 md:block"
+                  className="hidden shrink-0 text-[#9AA5B1] md:block"
                 />
               )}
             </div>
@@ -101,31 +89,23 @@ export default function ArchitectureDiagram({
         })}
       </div>
 
-      {/* Selected node details */}
-      <div className="mt-4 flex flex-col gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
+      <div className="mt-3.5 rounded-lg border border-[#E3E0D7] bg-white px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2">
           <span
-            className={`mt-0.5 inline-flex shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] font-semibold ${
-              ACCENT_STYLES[selected.accent].step
+            className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
+              (ACCENT_MAP[selected.accent] ?? ACCENT_MAP.blue).badge
             }`}
           >
             STEP {selected.step}
           </span>
-          <div>
-            <p className="text-sm font-medium text-white">
-              {selected.title}{" "}
-              <span className="text-slate-500">— {selected.subtitle}</span>
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-300/90 sm:text-[13px]">
-              {selected.detail}
-            </p>
-          </div>
+          <p className="text-sm font-semibold text-[#202C3B]">
+            {selected.title}{" "}
+            <span className="font-normal text-[#526071]">— {selected.subtitle}</span>
+          </p>
         </div>
-        <ArrowRight
-          size={15}
-          aria-hidden="true"
-          className="hidden shrink-0 text-slate-500 sm:block"
-        />
+        <p className="mt-1.5 text-[13px] leading-relaxed text-[#526071]">
+          {selected.detail}
+        </p>
       </div>
     </div>
   );

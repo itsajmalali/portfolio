@@ -1,108 +1,145 @@
-import { Briefcase, CheckCircle2 } from "lucide-react";
-import { profile } from "../data/profile";
+import { Briefcase, Calendar, CheckCircle2, MapPin } from "lucide-react";
+import { usePortfolio } from "../context/PortfolioContext";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 export default function ExperienceSection() {
+  const { profile } = usePortfolio();
+
   return (
     <section
       id="experience"
-      aria-labelledby="experience-heading"
-      className="relative py-24 sm:py-28"
+      aria-labelledby="experience-section-heading"
+      className="section-rule relative py-20 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
-      />
-
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Experience"
-            title="Hands-on engineering experience"
-            description="Practical exposure to full-stack web development, API integration, and quality assurance in a collaborative environment."
+            title="Professional experience"
+            description="Chronological record of engineering internships and practical software development work."
+            headingId="experience-section-heading"
           />
         </Reveal>
 
-        <div className="mt-12 space-y-6">
-          {profile.experience.map((exp, idx) => (
-            <Reveal key={exp.id} delay={0.08 + idx * 0.06}>
-              <div className="relative pl-8 sm:pl-12">
-                {/* Timeline rail */}
-                <div
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-[11px] top-2 w-px bg-gradient-to-b from-blue-500/70 via-violet-500/40 to-transparent"
-                />
-                {/* Timeline node */}
-                <div
-                  aria-hidden="true"
-                  className="absolute left-0 top-2 flex h-6 w-6 items-center justify-center rounded-full border border-blue-400/50 bg-[#070b14] shadow-[0_0_16px_rgba(59,130,246,0.45)]"
-                >
-                  <span className="h-2 w-2 rounded-full bg-cyan-400" />
-                </div>
+        {profile.experience.length === 0 ? (
+          <p className="mt-10 text-sm text-[#526071]">No published experience entries yet.</p>
+        ) : (
+          <div className="mt-12 space-y-6">
+            {profile.experience.map((exp, idx) => (
+              <Reveal key={exp.id} delay={idx * 0.05}>
+                <div className="relative pl-8 sm:pl-11">
+                  {/* Vertical timeline rail */}
+                  <div
+                    aria-hidden="true"
+                    className={`absolute left-[10px] top-3 w-px bg-[#D8D4C9] ${
+                      idx === profile.experience.length - 1 ? "bottom-6" : "-bottom-6"
+                    }`}
+                  />
+                  {/* Node */}
+                  <div
+                    aria-hidden="true"
+                    className={`absolute left-0 top-2.5 flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 bg-[#F8F7F3] ${
+                      exp.isCurrent ? "border-[#3E6B48]" : "border-[#294F78]"
+                    }`}
+                  >
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        exp.isCurrent ? "bg-[#3E6B48]" : "bg-[#294F78]"
+                      }`}
+                    />
+                  </div>
 
-                <article className="glass-panel glass-panel-hover rounded-2xl p-6 sm:p-8">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/25 bg-blue-500/10 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-blue-300">
-                          <Briefcase size={11} aria-hidden="true" />
-                          {exp.type}
-                        </span>
+                  <article className="editorial-card editorial-card-hover rounded-2xl p-6 sm:p-8">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex items-start gap-4">
+                        {exp.companyLogoUrl && (
+                          <img
+                            src={exp.companyLogoUrl}
+                            alt={`${exp.company} logo`}
+                            className="h-12 w-12 shrink-0 rounded-lg border border-[#E3E0D7] bg-white object-contain p-1"
+                          />
+                        )}
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-[#E8EEF5] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#294F78]">
+                              <Briefcase size={11} aria-hidden="true" />
+                              {exp.type}
+                            </span>
+                            {exp.isCurrent && (
+                              <span className="rounded-md bg-[#E9EFE9] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#355A3D]">
+                                Current
+                              </span>
+                            )}
+                          </div>
+
+                          <h3 className="mt-2.5 font-display text-xl font-bold text-[#202C3B] sm:text-2xl">
+                            {exp.role}
+                          </h3>
+                          <p className="mt-1 text-base font-medium text-[#294F78]">
+                            {exp.company}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#526071] sm:flex-col sm:items-end">
                         {exp.period && (
-                          <span className="font-mono text-xs text-slate-400">
+                          <span className="inline-flex items-center gap-1.5 font-mono">
+                            <Calendar size={12} aria-hidden="true" />
                             {exp.period}
                           </span>
                         )}
+                        {exp.location && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <MapPin size={12} aria-hidden="true" />
+                            {exp.location}
+                          </span>
+                        )}
                       </div>
-
-                      <h3
-                        id="experience-heading"
-                        className="mt-3 font-display text-2xl font-semibold text-white"
-                      >
-                        {exp.role}
-                      </h3>
-                      <p className="mt-1 text-base font-medium text-blue-200">
-                        {exp.company}
-                      </p>
                     </div>
-                  </div>
 
-                  <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-slate-300">
-                    {exp.summary}
-                  </p>
+                    {exp.summary && (
+                      <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526071]">
+                        {exp.summary}
+                      </p>
+                    )}
 
-                  <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {exp.responsibilities.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300/95"
-                      >
-                        <CheckCircle2
-                          size={15}
-                          className="mt-0.5 shrink-0 text-cyan-400"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    {exp.responsibilities.length > 0 && (
+                      <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                        {exp.responsibilities.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[#202C3B]"
+                          >
+                            <CheckCircle2
+                              size={15}
+                              className="mt-0.5 shrink-0 text-[#294F78]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.07] pt-5">
-                    {exp.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono text-xs text-slate-200"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+                    {exp.technologies.length > 0 && (
+                      <div className="mt-6 flex flex-wrap gap-2 border-t border-[#ECEAE3] pt-5">
+                        {exp.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md border border-[#E3E0D7] bg-[#F8F7F3] px-2.5 py-1 font-mono text-xs text-[#526071]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

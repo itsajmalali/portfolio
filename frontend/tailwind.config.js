@@ -1,44 +1,46 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: "class",
-  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,jsx,ts,tsx}",
+    "../admin/src/**/*.{js,jsx,ts,tsx}",
+  ],
   theme: {
     extend: {
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        display: ['"Libre Baskerville"', "Georgia", '"Times New Roman"', "serif"],
+        serif: ['"Libre Baskerville"', "Georgia", '"Times New Roman"', "serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
-        obsidian: "#05060a",
-        surface: {
-          DEFAULT: "#0a0d16",
-          elevated: "#0f1422",
+        canvas: "#F8F7F3",
+        paper: "#FFFFFF",
+        ink: {
+          DEFAULT: "#202C3B",
+          secondary: "#526071",
+          muted: "#6B7785",
         },
-        accent: {
-          blue: "#3b82f6",
-          violet: "#8b5cf6",
-          cyan: "#22d3ee",
+        brand: {
+          DEFAULT: "#294F78",
+          hover: "#1F3E60",
+          soft: "#E8EEF5",
         },
+        tint: {
+          blue: "#E8EEF5",
+          sage: "#E9EFE9",
+          lilac: "#F2EAF2",
+        },
+        hairline: "#E3E0D7",
       },
       boxShadow: {
-        glow: "0 0 40px -12px rgba(59, 130, 246, 0.35)",
-        "glow-violet": "0 0 40px -12px rgba(139, 92, 246, 0.35)",
-        card: "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 24px 48px -24px rgba(0,0,0,0.8)",
+        editorial: "0 1px 2px rgba(32, 44, 59, 0.04), 0 8px 24px -12px rgba(32, 44, 59, 0.08)",
+        "editorial-hover": "0 2px 6px rgba(32, 44, 59, 0.05), 0 18px 36px -18px rgba(41, 79, 120, 0.16)",
+        subtle: "0 1px 2px rgba(32, 44, 59, 0.04)",
       },
       backgroundImage: {
-        "grid-pattern":
-          "linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px)",
-      },
-      animation: {
-        "pulse-slow": "pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        float: "float 8s ease-in-out infinite",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-8px)" },
-        },
+        "editorial-grid":
+          "linear-gradient(to right, rgba(32, 44, 59, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(32, 44, 59, 0.04) 1px, transparent 1px)",
       },
     },
   },
