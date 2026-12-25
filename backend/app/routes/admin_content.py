@@ -655,7 +655,16 @@ def create_education(
     _: AdminUser = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    row = Education(**payload.model_dump())
+    data = payload.model_dump(exclude={"status_label"})
+    legacy_status = payload.status_label
+    if legacy_status:
+        data["status"] = {
+            "In Progress": "Pursuing",
+            "Pursuing": "Pursuing",
+            "Completed": "Completed",
+            "Discontinued": "Discontinued",
+        }.get(legacy_status, "Pursuing")
+    row = Education(**data)
     db.add(row)
     db.flush()
     apply_auto_education_order(db)
@@ -675,12 +684,17 @@ def duplicate_education(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Education record not found.")
     copy_row = Education(
         institution_name=src.institution_name,
+        institution_location=src.institution_location,
         degree=f"{src.degree} (Copy)",
         department=src.department,
+        study_mode=src.study_mode,
         start_year=src.start_year,
+        start_date=src.start_date,
         graduation_year=src.graduation_year,
+        expected_graduation_date=src.expected_graduation_date,
+        actual_completion_date=src.actual_completion_date,
         grade_or_cgpa=src.grade_or_cgpa,
-        status_label=src.status_label,
+        status=src.status,
         description=src.description,
         relevant_coursework=list(src.relevant_coursework or []),
         institution_logo_url=src.institution_logo_url,
@@ -730,7 +744,14 @@ def update_education(
     row = db.get(Education, edu_id)
     if not row:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Education record not found.")
-    updates = payload.model_dump(exclude_unset=True)
+    updates = payload.model_dump(exclude_unset=True, exclude={"status_label"})
+    if payload.status_label is not None and "status" not in updates:
+        updates["status"] = {
+            "In Progress": "Pursuing",
+            "Pursuing": "Pursuing",
+            "Completed": "Completed",
+            "Discontinued": "Discontinued",
+        }.get(payload.status_label, "Pursuing")
     for key, value in updates.items():
         setattr(row, key, value)
     if any(k in updates for k in ("start_year", "graduation_year")):

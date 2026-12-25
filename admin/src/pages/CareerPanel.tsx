@@ -131,15 +131,22 @@ export default function CareerPanel({ notify }: { notify: NotifyFn }) {
   };
 
   const saveEdu = async () => {
-    if (!eduDraft?.degree?.trim() || !eduDraft?.graduation_year?.trim()) return;
+    if (!eduDraft?.degree?.trim()) return;
     const payload = {
       institution_name: eduDraft.institution_name || "",
+      institution_location: eduDraft.institution_location || null,
       degree: eduDraft.degree.trim(),
       department: eduDraft.department || null,
+      study_mode: eduDraft.study_mode || null,
       start_year: eduDraft.start_year || null,
-      graduation_year: eduDraft.graduation_year.trim(),
+      start_date: eduDraft.start_date || null,
+      graduation_year: eduDraft.graduation_year?.trim() || "",
+      expected_graduation_date:
+        eduDraft.status === "Pursuing" ? eduDraft.expected_graduation_date || null : null,
+      actual_completion_date:
+        eduDraft.status === "Completed" ? eduDraft.actual_completion_date || null : null,
       grade_or_cgpa: eduDraft.grade_or_cgpa || null,
-      status_label: eduDraft.status_label || "In Progress",
+      status: eduDraft.status || "Pursuing",
       description: eduDraft.description || "",
       relevant_coursework: eduDraft.courseText.split(",").map((s) => s.trim()).filter(Boolean),
       institution_logo_url: eduDraft.institution_logo_url || null,
@@ -284,7 +291,9 @@ export default function CareerPanel({ notify }: { notify: NotifyFn }) {
                 degree: "",
                 graduation_year: "",
                 institution_name: "",
-                status_label: "In Progress",
+                institution_location: "",
+                study_mode: "",
+                status: "Pursuing",
                 publish_status: "published",
                 courseText: "",
               });
@@ -602,23 +611,79 @@ export default function CareerPanel({ notify }: { notify: NotifyFn }) {
                     }}
                   />
                 </Field>
-                <Field label="Graduation Year Label">
+                <Field label="Institution Location">
                   <Input
-                    value={eduDraft.graduation_year ?? ""}
+                    value={eduDraft.institution_location ?? ""}
                     onChange={(e) => {
-                      setEduDraft({ ...eduDraft, graduation_year: e.target.value });
+                      setEduDraft({ ...eduDraft, institution_location: e.target.value });
                       setDirty(true);
                     }}
                   />
                 </Field>
-                <Field label="Start Year">
-                  <Input
-                    value={eduDraft.start_year ?? ""}
+                <Field label="Study Mode">
+                  <Select
+                    value={eduDraft.study_mode ?? ""}
                     onChange={(e) => {
-                      setEduDraft({ ...eduDraft, start_year: e.target.value });
+                      setEduDraft({ ...eduDraft, study_mode: e.target.value });
+                      setDirty(true);
+                    }}
+                  >
+                    <option value="">Not specified</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Online">Online</option>
+                    <option value="Hybrid">Hybrid</option>
+                  </Select>
+                </Field>
+                <Field label="Start Date">
+                  <Input
+                    type="date"
+                    value={eduDraft.start_date ?? ""}
+                    onChange={(e) => {
+                      setEduDraft({ ...eduDraft, start_date: e.target.value });
                       setDirty(true);
                     }}
                   />
+                </Field>
+                {eduDraft.status === "Pursuing" && (
+                  <Field label="Expected Graduation Date">
+                    <Input
+                      type="date"
+                      value={eduDraft.expected_graduation_date ?? ""}
+                      onChange={(e) => {
+                        setEduDraft({ ...eduDraft, expected_graduation_date: e.target.value });
+                        setDirty(true);
+                      }}
+                    />
+                  </Field>
+                )}
+                {eduDraft.status === "Completed" && (
+                  <Field label="Actual Completion Date">
+                    <Input
+                      type="date"
+                      value={eduDraft.actual_completion_date ?? ""}
+                      onChange={(e) => {
+                        setEduDraft({ ...eduDraft, actual_completion_date: e.target.value });
+                        setDirty(true);
+                      }}
+                    />
+                  </Field>
+                )}
+                <Field label="Education Status">
+                  <Select
+                    value={eduDraft.status ?? "Pursuing"}
+                    onChange={(e) => {
+                      setEduDraft({
+                        ...eduDraft,
+                        status: e.target.value as "Pursuing" | "Completed" | "Discontinued",
+                      });
+                      setDirty(true);
+                    }}
+                  >
+                    <option value="Pursuing">Pursuing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Discontinued">Discontinued</option>
+                  </Select>
                 </Field>
                 <Field label="Grade / CGPA (optional)">
                   <Input
@@ -686,10 +751,26 @@ export default function CareerPanel({ notify }: { notify: NotifyFn }) {
                 <div className="flex items-center gap-2">
                   <h3 className="font-display text-lg font-bold text-[#202C3B]">{edu.degree}</h3>
                   <StatusBadge status={edu.publish_status} />
+                  <StatusBadge status={edu.status.toLowerCase()} />
                 </div>
-                <p className="text-sm font-medium text-[#355A3D]">{edu.graduation_year}</p>
+                <p className="text-sm font-medium text-[#355A3D]">
+                  {edu.status === "Pursuing"
+                    ? edu.expected_graduation_date
+                      ? `Expected ${edu.expected_graduation_date}`
+                      : edu.graduation_year
+                    : edu.status === "Completed"
+                      ? edu.actual_completion_date
+                        ? `Completed ${edu.actual_completion_date}`
+                        : edu.graduation_year
+                      : edu.status}
+                </p>
                 {edu.institution_name && (
                   <p className="text-xs text-[#526071]">{edu.institution_name}</p>
+                )}
+                {(edu.institution_location || edu.study_mode) && (
+                  <p className="text-xs text-[#526071]">
+                    {[edu.institution_location, edu.study_mode].filter(Boolean).join(" · ")}
+                  </p>
                 )}
               </div>
               <div className="flex items-center gap-1.5">

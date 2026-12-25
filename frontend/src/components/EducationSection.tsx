@@ -58,7 +58,15 @@ export default function EducationSection() {
 
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-md bg-[#E9EFE9] px-3 py-1 font-mono text-[11px] font-medium text-[#355A3D]">
-                        {edu.startYear ? `${edu.startYear} – ${edu.graduation}` : edu.graduation}
+                        {edu.status === "Pursuing"
+                          ? edu.expectedGraduationDate
+                            ? `Expected ${edu.expectedGraduationDate}`
+                            : edu.graduation
+                          : edu.status === "Completed"
+                            ? edu.actualCompletionDate
+                              ? `Completed ${edu.actualCompletionDate}`
+                              : edu.graduation
+                            : edu.status}
                       </span>
                       {edu.gradeOrCgpa && (
                         <span className="rounded-md bg-[#E8EEF5] px-3 py-1 font-mono text-[11px] font-medium text-[#294F78]">
@@ -96,8 +104,14 @@ export default function EducationSection() {
 
                 <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#ECEAE3] pt-4 font-mono text-xs text-[#526071]">
                   <span>Status: {edu.status}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{profile.location}</span>
+                  {(edu.institutionLocation || edu.studyMode) && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {[edu.institutionLocation, edu.studyMode].filter(Boolean).join(" · ")}
+                      </span>
+                    </>
+                  )}
                 </div>
               </article>
             </Reveal>

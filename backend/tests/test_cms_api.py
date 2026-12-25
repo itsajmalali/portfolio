@@ -191,6 +191,50 @@ def test_skills_experience_education_certifications_crud(auth_client: TestClient
     assert cert.status_code == 201
     assert auth_client.delete(f"/api/admin/certifications/{cert.json()['id']}").status_code == 204
 
+    education = auth_client.post(
+        "/api/admin/educations",
+        json={
+            "institution_name": "Test University",
+            "institution_location": "Coimbatore, India",
+            "degree": "B.E. Computer Science",
+            "department": "Computer Science",
+            "study_mode": "Full-time",
+            "start_date": "2023-08-01",
+            "expected_graduation_date": "2027-05-31",
+            "status": "Pursuing",
+            "publish_status": "published",
+        },
+    )
+    assert education.status_code == 201, education.text
+    education_id = education.json()["id"]
+    assert education.json()["institution_location"] == "Coimbatore, India"
+    assert education.json()["status"] == "Pursuing"
+    assert education.json()["expected_graduation_date"] == "2027-05-31"
+
+    public_portfolio = auth_client.get("/api/public/portfolio")
+    assert public_portfolio.status_code == 200
+    public_education = next(
+        item for item in public_portfolio.json()["educations"]
+        if item["id"] == education_id
+    )
+    assert public_education["institution_location"] == "Coimbatore, India"
+    assert public_education["status"] == "Pursuing"
+
+    updated = auth_client.patch(
+        f"/api/admin/educations/{education_id}",
+        json={
+            "institution_location": "Chennai, India",
+            "status": "Completed",
+            "actual_completion_date": "2027-05-31",
+        },
+    )
+    assert updated.status_code == 200
+    assert updated.json()["institution_location"] == "Chennai, India"
+    assert updated.json()["status"] == "Completed"
+    assert updated.json()["actual_completion_date"] == "2027-05-31"
+
+    assert auth_client.delete(f"/api/admin/educations/{education_id}").status_code == 204
+
 
 def test_uploads_validation_and_active_resume(auth_client: TestClient) -> None:
     # Reject spoofed PDF (wrong magic bytes)

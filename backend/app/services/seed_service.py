@@ -656,7 +656,7 @@ def seed_database(db: Session) -> dict[str, int]:
                 start_year=None,
                 graduation_year="Expected Graduation: 2027",
                 grade_or_cgpa=None,
-                status_label="In Progress",
+                status="Pursuing",
                 description=(
                     "Building strong foundations in core computer science concepts while specializing in "
                     "applied artificial intelligence, machine learning, time-series forecasting, and software "

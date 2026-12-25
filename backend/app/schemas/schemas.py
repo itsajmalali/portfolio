@@ -401,12 +401,18 @@ class ExperienceOut(ExperienceBase, ORMModel):
 
 class EducationBase(BaseModel):
     institution_name: str = Field(default="", max_length=200)
+    institution_location: str | None = Field(default=None, max_length=200)
     degree: str = Field(min_length=1, max_length=200)
     department: str | None = Field(default=None, max_length=160)
+    study_mode: str | None = Field(default=None, max_length=60)
     start_year: str | None = Field(default=None, max_length=20)
-    graduation_year: str = Field(min_length=1, max_length=40)
+    start_date: date | None = None
+    graduation_year: str = Field(default="", max_length=40)
+    expected_graduation_date: date | None = None
+    actual_completion_date: date | None = None
     grade_or_cgpa: str | None = Field(default=None, max_length=60)
-    status_label: str = Field(default="In Progress", max_length=60)
+    status: Literal["Pursuing", "Completed", "Discontinued"] = "Pursuing"
+    status_label: str | None = Field(default=None, max_length=60)
     description: str = Field(default="")
     relevant_coursework: list[str] = Field(default_factory=list)
     institution_logo_url: str | None = Field(default=None, max_length=500)
@@ -420,11 +426,17 @@ class EducationCreate(EducationBase):
 
 class EducationUpdate(BaseModel):
     institution_name: str | None = None
+    institution_location: str | None = None
     degree: str | None = Field(default=None, min_length=1, max_length=200)
     department: str | None = None
+    study_mode: str | None = None
     start_year: str | None = None
+    start_date: date | None = None
     graduation_year: str | None = None
+    expected_graduation_date: date | None = None
+    actual_completion_date: date | None = None
     grade_or_cgpa: str | None = None
+    status: Literal["Pursuing", "Completed", "Discontinued"] | None = None
     status_label: str | None = None
     description: str | None = None
     relevant_coursework: list[str] | None = None

@@ -216,12 +216,17 @@ export interface ExperienceRecord {
 export interface EducationRecord {
   id: number;
   institution_name: string;
+  institution_location: string | null;
   degree: string;
   department: string | null;
+  study_mode: string | null;
   start_year: string | null;
+  start_date: string | null;
   graduation_year: string;
+  expected_graduation_date: string | null;
+  actual_completion_date: string | null;
   grade_or_cgpa: string | null;
-  status_label: string;
+  status: "Pursuing" | "Completed" | "Discontinued";
   description: string;
   relevant_coursework: string[];
   institution_logo_url: string | null;

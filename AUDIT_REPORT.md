@@ -131,6 +131,26 @@ No unreferenced images, logos, certificates, project media, or backend uploads w
 - Unreferenced public image assets and backend upload files remain intentionally protected and require manual review.
 - PostgreSQL migration and deployment smoke tests should be run before production rollout.
 
+## Education CMS completeness pass
+
+The education workflow was extended to close the field coverage gap identified in the audit:
+
+- Added institution location, study mode, start date, expected graduation date, and actual completion date.
+- Replaced the ambiguous education status label with explicit `Pursuing`, `Completed`, and `Discontinued` values.
+- Kept publication status separate as `draft` or `published`.
+- Added conditional admin fields: expected graduation date for pursuing records and actual completion date for completed records.
+- Added database/API/admin/public mapping for location, study mode, dates, and education status.
+- Updated chronological ordering to prioritize pursuing education and use the appropriate normalized date.
+- Added Alembic migration `d2f7a8c19b34_add_complete_education_fields.py`.
+- Added an API test covering education creation, public visibility, location/status updates, and deletion.
+
+### Validation performed
+
+- Local SQLite migration applied successfully: `c7f8b2e1a4d6 -> d2f7a8c19b34`.
+- Backend pytest suite: 10 tests passed.
+- Frontend production build: passed.
+- Frontend ESLint: passed.
+
 ## Exact application commands
 
 ```bash

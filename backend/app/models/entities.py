@@ -290,17 +290,26 @@ class Education(Base, TimestampMixin):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     institution_name: Mapped[str] = mapped_column(String(200), nullable=False, default="")
+    institution_location: Mapped[str | None] = mapped_column(String(200), nullable=True)
     degree: Mapped[str] = mapped_column(String(200), nullable=False)
     department: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    study_mode: Mapped[str | None] = mapped_column(String(60), nullable=True)
     start_year: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    start_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     graduation_year: Mapped[str] = mapped_column(String(40), nullable=False)
+    expected_graduation_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    actual_completion_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     grade_or_cgpa: Mapped[str | None] = mapped_column(String(60), nullable=True)
-    status_label: Mapped[str] = mapped_column(String(60), nullable=False, default="In Progress")
+    status: Mapped[str] = mapped_column(String(60), nullable=False, default="Pursuing")
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
     relevant_coursework: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
     institution_logo_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     display_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     publish_status: Mapped[str] = mapped_column(String(20), default=PUBLISH_PUBLISHED, nullable=False, index=True)
+
+    @property
+    def status_label(self) -> str:
+        return self.status
 
 
 class Certification(Base, TimestampMixin):

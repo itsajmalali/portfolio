@@ -21,10 +21,15 @@ export type LiveCertification = {
 export type LiveEducation = {
   id?: number;
   institutionName?: string;
+  institutionLocation?: string;
   degree: string;
   field?: string;
+  studyMode?: string;
   startYear?: string;
+  startDate?: string;
   graduation: string;
+  expectedGraduationDate?: string;
+  actualCompletionDate?: string;
   gradeOrCgpa?: string;
   status: string;
   description: string;
@@ -261,12 +266,18 @@ type ApiPublicPayload = {
   educations: {
     id?: number;
     institution_name?: string;
+    institution_location?: string | null;
     degree: string;
     department: string | null;
+    study_mode?: string | null;
     start_year?: string | null;
+    start_date?: string | null;
     graduation_year: string;
+    expected_graduation_date?: string | null;
+    actual_completion_date?: string | null;
     grade_or_cgpa?: string | null;
-    status_label: string;
+    status?: "Pursuing" | "Completed" | "Discontinued";
+    status_label?: string;
     description: string;
     relevant_coursework?: string[];
     institution_logo_url?: string | null;
@@ -521,12 +532,17 @@ function mapPayload(data: ApiPublicPayload): { profile: LivePortfolioProfile; pr
     education: data.educations.map((edu) => ({
       id: edu.id,
       institutionName: edu.institution_name || undefined,
+      institutionLocation: edu.institution_location || undefined,
       degree: edu.degree,
       field: edu.department || undefined,
+      studyMode: edu.study_mode || undefined,
       startYear: edu.start_year || undefined,
+      startDate: edu.start_date || undefined,
       graduation: edu.graduation_year,
+      expectedGraduationDate: edu.expected_graduation_date || undefined,
+      actualCompletionDate: edu.actual_completion_date || undefined,
       gradeOrCgpa: edu.grade_or_cgpa || undefined,
-      status: edu.status_label,
+      status: edu.status || edu.status_label || "Pursuing",
       description: edu.description,
       relevantCoursework: edu.relevant_coursework || [],
       institutionLogoUrl: edu.institution_logo_url || null,

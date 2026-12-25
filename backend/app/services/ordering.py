@@ -140,9 +140,18 @@ def apply_auto_education_order(db: Session, *, force_mode: bool = False) -> None
     rows = list(db.scalars(select(Education)).all())
 
     def sort_key(edu: Education):
-        grad_key = parse_date_key(edu.graduation_year)
-        start_key = parse_date_key(edu.start_year)
+        pursuing = edu.status == "Pursuing"
+        grad_key = (
+            edu.expected_graduation_date
+            if edu.expected_graduation_date is not None
+            else edu.actual_completion_date
+            if edu.actual_completion_date is not None
+            else edu.graduation_year
+        )
+        grad_key = parse_date_key(grad_key)
+        start_key = parse_date_key(edu.start_date or edu.start_year)
         return (
+            0 if pursuing else 1,
             -grad_key[0], -grad_key[1], -grad_key[2],
             -start_key[0], -start_key[1], -start_key[2],
             -edu.id,
