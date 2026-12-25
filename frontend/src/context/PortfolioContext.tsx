@@ -1,6 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { profile as staticProfile, type SkillCategory } from "../data/profile";
-import { projects as staticProjects, type ArchitectureNode, type ChartBar, type ProjectMetric } from "../data/projects";
+import type {
+  ArchitectureNode,
+  ChartBar,
+  ProjectMetric,
+  SkillCategory,
+} from "../types/portfolio";
 
 export type LiveCertification = {
   id?: number;
@@ -310,66 +314,45 @@ const DEFAULT_SECTION_ORDER = [
 ];
 
 const DEFAULT_PROFILE: LivePortfolioProfile = {
-  name: staticProfile.name,
-  shortName: staticProfile.shortName,
-  title: staticProfile.title,
-  heroSupporting: staticProfile.heroSupporting,
-  location: staticProfile.location,
-  availability: staticProfile.availability,
-  availabilityShort: staticProfile.availabilityShort,
+  name: "",
+  shortName: "",
+  title: "",
+  heroSupporting: "",
+  location: "",
+  availability: "",
+  availabilityShort: "",
   showAvailability: true,
-  email: staticProfile.email,
+  email: "",
   phone: null,
-  github: staticProfile.github,
-  githubHandle: staticProfile.githubHandle,
-  linkedin: staticProfile.linkedin,
-  socialLinks: [
-    {
-      id: -1,
-      platform: "GitHub",
-      label: `github.com/${staticProfile.githubHandle}`,
-      handle: staticProfile.githubHandle,
-      url: staticProfile.github,
-      icon: "github",
-    },
-    {
-      id: -2,
-      platform: "Email",
-      label: staticProfile.email,
-      handle: staticProfile.email,
-      url: `mailto:${staticProfile.email}`,
-      icon: "mail",
-    },
-  ],
-  resumePath: staticProfile.resumePath,
-  portrait: staticProfile.portrait,
-  portraitFallback: staticProfile.portraitFallback,
+  github: "",
+  githubHandle: "",
+  linkedin: "",
+  socialLinks: [],
+  resumePath: "",
+  portrait: "",
+  portraitFallback: "",
   heroCtas: {
     primaryLabel: "View Projects",
     primaryHref: "#projects",
     secondaryLabel: "Download Resume",
-    secondaryHref: staticProfile.resumePath,
+    secondaryHref: "/api/public/resume/download",
     tertiaryLabel: "Contact Me",
     tertiaryHref: "#contact",
   },
   aboutEyebrow: "About",
-  aboutSectionTitle: "Engineering at the intersection of ML & software",
-  aboutSectionDescription:
-    "Combining computer science fundamentals, practical full-stack experience, and honest applied machine learning.",
-  aboutLead: staticProfile.aboutLead,
-  aboutParagraphs: [...staticProfile.aboutParagraphs],
-  degreeBadgeLabel: "B.E. CSE '27",
-  internshipBadgeLabel: "Cyber Square",
-  focusAreas: [...staticProfile.focusAreas],
-  pillars: staticProfile.pillars.map((p) => ({ ...p })),
-  skillCategories: [...staticProfile.skillCategories],
-  experience: staticProfile.experience.map((e) => ({ ...e })),
-  education: staticProfile.education.map((edu) => ({
-    ...edu,
-    relevantCoursework: ["Compiler Design (NPTEL)"],
-  })),
-  certifications: staticProfile.coursework.map((c) => ({ ...c })),
-  footerText: "Designed with clarity for applied AI/ML engineering.",
+  aboutSectionTitle: "",
+  aboutSectionDescription: "",
+  aboutLead: "",
+  aboutParagraphs: [],
+  degreeBadgeLabel: "",
+  internshipBadgeLabel: "",
+  focusAreas: [],
+  pillars: [],
+  skillCategories: [],
+  experience: [],
+  education: [],
+  certifications: [],
+  footerText: "",
   sectionVisibility: {
     hero: true,
     about: true,
@@ -383,10 +366,7 @@ const DEFAULT_PROFILE: LivePortfolioProfile = {
   sectionOrder: DEFAULT_SECTION_ORDER,
 };
 
-const DEFAULT_PROJECTS: LiveProject[] = staticProjects.map((p) => ({
-  ...p,
-  projectType: p.secondary ? "software" : "ai_ml",
-}));
+const DEFAULT_PROJECTS: LiveProject[] = [];
 
 const PortfolioContext = createContext<PortfolioContextValue>({
   profile: DEFAULT_PROFILE,
@@ -476,54 +456,47 @@ function mapPayload(data: ApiPublicPayload): { profile: LivePortfolioProfile; pr
   );
 
   const mappedProfile: LivePortfolioProfile = {
-    name: data.hero?.heading || data.profile?.full_name || staticProfile.name,
-    shortName: data.profile?.short_name || staticProfile.shortName,
-    title: data.hero?.subtitle || data.profile?.professional_title || staticProfile.title,
-    heroSupporting:
-      data.hero?.description || data.profile?.introduction || staticProfile.heroSupporting,
-    location: data.profile?.location || staticProfile.location,
-    availability: data.profile?.availability_status || staticProfile.availability,
+    name: data.hero?.heading || data.profile?.full_name || "",
+    shortName: data.profile?.short_name || "",
+    title: data.hero?.subtitle || data.profile?.professional_title || "",
+    heroSupporting: data.hero?.description || data.profile?.introduction || "",
+    location: data.profile?.location || "",
+    availability: data.profile?.availability_status || "",
     availabilityShort:
       data.hero?.availability_indicator ||
       data.profile?.availability_short ||
-      staticProfile.availabilityShort,
+      "",
     showAvailability:
       (data.hero?.show_availability ?? true) &&
       (data.settings?.internship_availability_enabled ?? true),
-    email: data.profile?.email || staticProfile.email,
+    email: data.profile?.email || "",
     phone: data.profile?.phone ?? null,
-    github: githubLink?.url || staticProfile.github,
-    githubHandle: githubLink?.handle || staticProfile.githubHandle,
+    github: githubLink?.url || "",
+    githubHandle: githubLink?.handle || "",
     linkedin: linkedinLink?.url || "",
     socialLinks: data.social_links,
-    resumePath: data.active_resume ? "/api/public/resume/download" : staticProfile.resumePath,
-    portrait:
-      data.profile?.portrait_url || data.hero?.profile_image_url || staticProfile.portrait,
-    portraitFallback: data.profile?.portrait_fallback_url || staticProfile.portraitFallback,
+    resumePath: data.active_resume ? "/api/public/resume/download" : "",
+    portrait: data.profile?.portrait_url || data.hero?.profile_image_url || "",
+    portraitFallback: data.profile?.portrait_fallback_url || "",
     heroCtas: {
       primaryLabel: data.hero?.primary_cta_label || "View Projects",
       primaryHref: data.hero?.primary_cta_href || "#projects",
       secondaryLabel: data.hero?.secondary_cta_label || "Download Resume",
       secondaryHref: data.active_resume
         ? "/api/public/resume/download"
-        : data.hero?.secondary_cta_href || staticProfile.resumePath,
+        : data.hero?.secondary_cta_href || "",
       tertiaryLabel: data.hero?.tertiary_cta_label || "Contact Me",
       tertiaryHref: data.hero?.tertiary_cta_href || "#contact",
     },
     aboutEyebrow: data.about?.eyebrow || "About",
-    aboutSectionTitle: data.about?.section_title || DEFAULT_PROFILE.aboutSectionTitle,
-    aboutSectionDescription:
-      data.about?.section_description || DEFAULT_PROFILE.aboutSectionDescription,
-    aboutLead: data.about?.lead_text || staticProfile.aboutLead,
-    aboutParagraphs: data.about?.body_paragraphs?.length
-      ? data.about.body_paragraphs
-      : [...staticProfile.aboutParagraphs],
+    aboutSectionTitle: data.about?.section_title || "",
+    aboutSectionDescription: data.about?.section_description || "",
+    aboutLead: data.about?.lead_text || "",
+    aboutParagraphs: data.about?.body_paragraphs || [],
     degreeBadgeLabel: data.about?.degree_badge_label || "B.E. CSE '27",
     internshipBadgeLabel: data.about?.internship_badge_label || "Cyber Square",
-    focusAreas: data.about?.career_interests?.length
-      ? data.about.career_interests
-      : [...staticProfile.focusAreas],
-    pillars: data.about?.pillars?.length ? data.about.pillars : DEFAULT_PROFILE.pillars,
+    focusAreas: data.about?.career_interests || [],
+    pillars: data.about?.pillars || [],
     skillCategories: data.skill_categories.map((cat) => ({
       id: cat.slug,
       title: cat.name,
@@ -629,7 +602,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         setState((prev) => ({
           ...prev,
           loading: false,
-          error: null,
+          error: "The portfolio API is unavailable. Please try again later.",
           source: "fallback",
         }));
       });

@@ -22,6 +22,7 @@ from app.models import (
     WebsiteSettings,
 )
 from app.services.uploads import ensure_upload_dirs
+from app.core.config import get_settings
 
 PORTFOLIO_FRONTEND_PUBLIC = Path(__file__).resolve().parents[3] / "frontend" / "public"
 
@@ -31,6 +32,9 @@ def seed_database(db: Session) -> dict[str, int]:
     Idempotently seed the database with existing verified portfolio content.
     Never overwrites existing records if re-run.
     """
+    if get_settings().is_production:
+        raise RuntimeError("Seed data is prohibited in production environments.")
+
     counts: dict[str, int] = {}
 
     # 1. Personal Profile

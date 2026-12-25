@@ -21,7 +21,7 @@ export default function Resume() {
         <div className="mt-8">
           <a
             href={profile.resumePath}
-            download="Ajmal-Panthalan-Resume.pdf"
+            download
             className="inline-flex items-center gap-2 rounded-lg bg-[#294F78] px-6 py-2.5 text-sm font-medium text-white shadow-subtle transition hover:bg-[#1F3E60]"
           >
             <Download size={16} aria-hidden="true" />

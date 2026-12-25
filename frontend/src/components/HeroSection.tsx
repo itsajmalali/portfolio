@@ -13,7 +13,7 @@ import NeuralCanvas from "./NeuralCanvas";
 
 export default function HeroSection() {
   const { profile, projects } = usePortfolio();
-  const featured = projects.find((p) => p.slug === "stocksense-ai") ?? projects.find((p) => p.featured) ?? projects[0];
+  const featured = projects.find((p) => p.featured) ?? projects[0];
 
   const scrollTo = (href: string) => {
     if (href.startsWith("#")) {
@@ -125,7 +125,7 @@ export default function HeroSection() {
 
             <a
               href={profile.resumePath}
-              download="Ajmal-Panthalan-Resume.pdf"
+              download
               className="inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#294F78] underline decoration-[#294F78]/30 underline-offset-4 transition hover:text-[#1F3E60] hover:decoration-[#294F78]"
             >
               <Download size={15} aria-hidden="true" />

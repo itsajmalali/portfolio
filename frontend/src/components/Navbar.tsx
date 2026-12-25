@@ -166,7 +166,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5">
           <a
             href={profile.resumePath}
-            download="Ajmal-Panthalan-Resume.pdf"
+            download
             className="hidden items-center gap-2 rounded-lg bg-[#294F78] px-4 py-2 text-[13px] font-medium text-white shadow-subtle transition hover:bg-[#1F3E60] active:scale-[0.98] sm:inline-flex"
           >
             <Download size={14} aria-hidden="true" />
@@ -221,7 +221,7 @@ export default function Navbar() {
               </ul>
               <a
                 href={profile.resumePath}
-                download="Ajmal-Panthalan-Resume.pdf"
+                download
                 onClick={() => setMobileOpen(false)}
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#294F78] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1F3E60]"
               >

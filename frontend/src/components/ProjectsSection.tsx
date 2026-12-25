@@ -34,7 +34,7 @@ export default function ProjectsSection() {
 
   const flagship = useMemo<LiveProject | undefined>(() => {
     if (filter !== "all") return filtered.find((p) => p.featured);
-    return projects.find((p) => p.slug === "stocksense-ai") ?? projects.find((p) => p.featured) ?? projects[0];
+    return projects.find((p) => p.featured) ?? projects[0];
   }, [filter, filtered, projects]);
 
   const others = useMemo(

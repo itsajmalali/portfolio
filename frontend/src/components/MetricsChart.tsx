@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import type { ChartBar } from "../data/projects";
+import type { ChartBar } from "../types/portfolio";
 
 export default function MetricsChart({ data }: { data: ChartBar[] }) {
   const maxValue = Math.max(...data.flatMap((d) => [d.singleStep, d.recursive]), 10);

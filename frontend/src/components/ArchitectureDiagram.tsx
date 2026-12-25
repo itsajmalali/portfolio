@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
-import type { ArchitectureNode } from "../data/projects";
+import type { ArchitectureNode } from "../types/portfolio";
 
 const ACCENT_MAP: Record<
   ArchitectureNode["accent"],

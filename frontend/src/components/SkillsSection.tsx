@@ -8,7 +8,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { ComponentType } from "react";
-import type { SkillCategory } from "../data/profile";
+import type { SkillCategory } from "../types/portfolio";
 import { usePortfolio } from "../context/PortfolioContext";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";

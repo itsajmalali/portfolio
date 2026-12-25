@@ -1,0 +1,11 @@
+backend/uploads/logos/Anna-University-logo-ec17c3fb5744.jpeg
+backend/uploads/logos/anna-university-logo-png_seeklogo-432131-c63a6fc7a0c6.png
+backend/uploads/logos/sri_shanmugha_college_of_engineering_and_technology_logo-61650b74c58d.jpeg
+backend/uploads/resumes/initial-resume.pdf
+frontend/public/favicon.svg
+frontend/public/images/bg.jpg
+frontend/public/images/projects/portfolio-cover.jpg
+frontend/public/profile1.jpeg
+frontend/public/profile.jpeg
+frontend/public/resume.pdf
+frontend/public/vite.svg

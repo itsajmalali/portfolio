@@ -114,8 +114,8 @@ export default function ContactSection() {
                   Direct channels
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#526071]">
-                  Whether you are hiring for an AI/ML internship or reviewing my
-                  work on StockSense AI, reach out via the form, email, or GitHub.
+                  Whether you are hiring for an internship or reviewing my work,
+                  reach out via the form, email, or GitHub.
                 </p>
                 <p className="mt-4 flex items-center gap-2 text-xs text-[#526071]">
                   <MapPin size={14} className="text-[#294F78]" aria-hidden="true" />
@@ -213,7 +213,7 @@ export default function ContactSection() {
               {/* Resume Download */}
               <a
                 href={profile.resumePath}
-                download="Ajmal-Panthalan-Resume.pdf"
+                download
                 className="editorial-card editorial-card-hover group flex items-center justify-between rounded-xl p-4"
               >
                 <div className="flex items-center gap-3">
